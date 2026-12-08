@@ -1,0 +1,40 @@
+# Causal Circuit Analysis Suite configuration (Phase 3: EAP + Exact Patching + Controls)
+seed: 42
+seeds: [42, 43, 44]
+
+# Device & precision: "auto" selects RTX 3070 (cuda:0 with CUDA_VISIBLE_DEVICES=1)
+# and bfloat16 on sm_86, or CPU float32 for local smoke testing.
+device: "auto"
+dtype: "auto"
+
+paths:
+  remote_root: "/mnt/ubuntu/aaai_rlvr_llc"
+  hf_cache_dir: "/mnt/ubuntu/aaai_rlvr_llc/hf_cache"
+  data_dir: "/mnt/ubuntu/aaai_rlvr_llc/data"
+  checkpoints_dir: "/mnt/ubuntu/aaai_rlvr_llc/checkpoints"
+  manifest_path: "/mnt/ubuntu/aaai_rlvr_llc/checkpoints/manifest.json"
+  logs_dir: "/mnt/ubuntu/aaai_rlvr_llc/logs"
+  outputs_dir: "/mnt/ubuntu/aaai_rlvr_llc/outputs"
+  artifacts_dir: "artifacts"
+  results_dir: "artifacts/results"
+  failure_cases_dir: "artifacts/failure_cases"
+  preregistration_path: "artifacts/preregistration.json"
+
+screening:
+  method: "eap"
+  split: "discovery"
+  component_types: ["head", "mlp"]
+  max_candidate_components: 6
+  batch_size: 16
+  max_examples: 32
+
+interventions:
+  eval_split: "eval"
+  contrast_split: "contrast"
+  related_split: "related"
+  metric_types: ["act_patch", "path_patch", "ablation"]
+  replacement_types: ["mean_ablation", "symmetric_contrast"]
+  num_random_controls: 4
+  bootstrap_samples: 200
+  batch_size: 16
+  max_examples: 32

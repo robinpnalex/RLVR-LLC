@@ -1,0 +1,46 @@
+{
+  "causal_records_count": 12,
+  "fallback_mode": false,
+  "llc_calibration": {
+    "nll": {
+      "conclusive": false,
+      "gamma_sweep_consistent": false,
+      "llc_mean": -5.535676807165145,
+      "llc_std": 1.1132808647506487,
+      "nbeta0_passed": true,
+      "per_chain_llc": [
+        -7.031768560409546,
+        -6.112960159778598,
+        -4.155050039291379,
+        -4.842928469181058
+      ],
+      "stationarity_passed": false
+    },
+    "regret": {
+      "conclusive": false,
+      "gamma_sweep_consistent": false,
+      "llc_mean": -0.04089316353201866,
+      "llc_std": 0.7951782991101393,
+      "nbeta0_passed": false,
+      "per_chain_llc": [
+        -0.41414760053157806,
+        1.3115135580301307,
+        -0.7323872298002243,
+        -0.328551381826403
+      ],
+      "stationarity_passed": false
+    }
+  },
+  "rlvr_final_reward": 0.296875,
+  "seed": 42,
+  "sft_final_loss": 2.6776061058044434,
+  "timing_seconds": {
+    "causal_intervention_sec": 0.0906,
+    "llc_sgld_sec": 13.3138,
+    "total_pilot_sec": 23.9535
+  },
+  "top_carry_candidates": [
+    "L0.H1",
+    "L0.H0"
+  ]
+}

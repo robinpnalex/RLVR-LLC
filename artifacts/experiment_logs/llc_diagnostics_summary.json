@@ -1,0 +1,26 @@
+{
+  "change_detected_count": 172,
+  "conclusive_count": 31,
+  "data_slices": [
+    "train",
+    "related"
+  ],
+  "inconclusive_count": 1433,
+  "objectives": [
+    "regret",
+    "nll"
+  ],
+  "preregistration_precedence": false,
+  "refinements": [
+    "wdrLLC"
+  ],
+  "selected_components": [
+    "L0.MLP",
+    "L1.MLP",
+    "L14.MLP",
+    "L15.H2",
+    "L2.MLP",
+    "L7.MLP"
+  ],
+  "total_records": 1464
+}

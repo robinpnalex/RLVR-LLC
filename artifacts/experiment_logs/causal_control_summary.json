@@ -1,0 +1,67 @@
+{
+  "all_replacement_types": [
+    "mean_ablation",
+    "symmetric_contrast"
+  ],
+  "candidate_abs_mean": 6.007129168368901,
+  "candidate_mean": 0.38529820362067513,
+  "candidate_vs_random_delta": 3.2769977750515924,
+  "carry_top_components": [
+    "L0.MLP",
+    "L15.H2",
+    "L14.MLP",
+    "L1.MLP",
+    "L2.MLP",
+    "L7.MLP"
+  ],
+  "digit_top_components": [
+    "L0.MLP",
+    "L14.MLP",
+    "L15.MLP",
+    "L10.MLP",
+    "L3.MLP",
+    "L8.MLP"
+  ],
+  "disjoint_discovery_eval": true,
+  "has_exact_patching": true,
+  "has_multiple_replacements": true,
+  "has_random_control": true,
+  "max_candidate_components_budget": 6,
+  "num_candidate_records": 6588,
+  "num_checkpoints": 61,
+  "num_random_control_records": 4392,
+  "num_records": 32940,
+  "num_replacement_types": 2,
+  "operation_probe_counts": {
+    "carry": 23,
+    "digit": 9
+  },
+  "preregistration_hash": "aec397b03d139859f6e37936432e09e01de08743f120c558db645af83bf9116f",
+  "random_control_abs_mean": 2.9354125746421498,
+  "random_control_components": [
+    "L10.H9",
+    "L7.H13",
+    "L7.H3",
+    "L9.H1"
+  ],
+  "random_control_mean": -2.8916995714309173,
+  "reliability_passed": true,
+  "replacement_types": [
+    "mean_ablation",
+    "symmetric_contrast"
+  ],
+  "screened_operations": [
+    "digit",
+    "carry"
+  ],
+  "seed": 42,
+  "selected_candidate_components": [
+    "L0.MLP",
+    "L15.H2",
+    "L14.MLP",
+    "L1.MLP",
+    "L2.MLP",
+    "L7.MLP"
+  ],
+  "signal_exceeds_random": true
+}

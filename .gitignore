@@ -1,0 +1,60 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+
+# Testing & linters
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual & conda environments
+.venv/
+venv/
+conda_envs/
+conda_pkgs/
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Large ML caches, checkpoints & generated outputs
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+hf_cache/
+torch_cache/
+pip_cache/
+xdg_cache/
+.cache/
+tmp/
+logs/
+*.log
+outputs/
+artifacts/local_store/
+data/generated/
+*.parquet
+wandb/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Personal application documents (keep local, do not push)
+personal_statement.pdf

@@ -1,0 +1,66 @@
+seed: 42
+seeds: [42, 43, 44]
+device: "auto"
+dtype: "auto"
+preregistration_precedence: false
+
+paths:
+  remote_root: "/mnt/ubuntu/aaai_rlvr_llc"
+  hf_cache_dir: "/mnt/ubuntu/aaai_rlvr_llc/hf_cache"
+  data_dir: "/mnt/ubuntu/aaai_rlvr_llc/data"
+  checkpoints_dir: "/mnt/ubuntu/aaai_rlvr_llc/checkpoints"
+  manifest_path: "/mnt/ubuntu/aaai_rlvr_llc/checkpoints/manifest.json"
+  logs_dir: "/mnt/ubuntu/aaai_rlvr_llc/logs"
+  outputs_dir: "/mnt/ubuntu/aaai_rlvr_llc/outputs"
+  artifacts_dir: "artifacts"
+  results_dir: "artifacts/results"
+  failure_cases_dir: "artifacts/failure_cases"
+  preregistration_path: "artifacts/preregistration.json"
+
+objectives: ["regret", "nll"]
+refinements: ["wdrLLC"]
+data_slices: ["train", "related"]
+include_eos: true
+min_slice_samples: 2
+
+backend: "pytorch"
+devinterp_fallback_to_pytorch: true
+
+sgld:
+  num_chains: 2
+  num_burnin_steps: 8
+  num_draws: 12
+  num_steps_bw_draws: 1
+  batch_size: 4
+  max_eval_batches: 1
+  gamma_grid: [20.0, 50.0]
+  nll:
+    lr: 5.0e-5
+    n_beta: 30.0
+    gamma: 50.0
+    num_chains: 2
+    burnin: 8
+    draws: 12
+    num_steps_bw_draws: 1
+  regret:
+    lr: 1.0e-4
+    n_beta: 80.0
+    gamma: 50.0
+    num_chains: 2
+    burnin: 8
+    draws: 12
+    num_steps_bw_draws: 1
+  refinement_overrides:
+    whole:
+      lr_scale: 1.0
+      gamma_scale: 1.0
+    wrLLC:
+      lr_scale: 2.0
+      gamma_scale: 0.5
+  nbeta0_separation_threshold: 0.05
+  max_chain_cv: 0.5
+  min_chains: 2
+  stationarity_max_drift_z: 2.5
+  stationarity_max_r2_with_drift: 0.85
+  stationarity_max_rel_half_shift: 0.10
+  gamma_sweep_min_spearman: 0.8

@@ -1,0 +1,62 @@
+seed: 42
+seeds:
+  - 42
+  - 43
+  - 44
+condition: rlvr
+device: cuda:0
+dtype: bfloat16
+
+paths:
+  remote_root: /mnt/ubuntu/aaai_rlvr_llc
+  hf_cache_dir: /mnt/ubuntu/aaai_rlvr_llc/hf_cache
+  data_dir: /mnt/ubuntu/aaai_rlvr_llc/data
+  checkpoints_dir: /mnt/ubuntu/aaai_rlvr_llc/checkpoints
+  manifest_path: /mnt/ubuntu/aaai_rlvr_llc/checkpoints/manifest.json
+  logs_dir: /mnt/ubuntu/aaai_rlvr_llc/logs
+  outputs_dir: /mnt/ubuntu/aaai_rlvr_llc/outputs
+  artifacts_dir: artifacts
+  results_dir: artifacts/results
+  failure_cases_dir: artifacts/failure_cases
+  preregistration_path: artifacts/preregistration.json
+
+model:
+  name_or_path: Qwen/Qwen2.5-0.5B
+  tier: 135M-500M
+  use_toy_smoke_backbone: false
+  gradient_checkpointing: true
+  use_8bit_adam: true
+  offload_ref_to_cpu: true
+  max_seq_len: 128
+  max_new_tokens: 24
+
+task:
+  name: unfamiliar_base_addition
+  base: 7
+  num_digits: 3
+  related_base: 10
+
+calibration:
+  min_mixed_reward_fraction: 0.1
+  group_size: 4
+  brief_sft_prep_steps: 20
+  batch_size: 4
+  micro_batch_size: 2
+  lr: 2.0e-5
+  max_eval_examples: 64
+
+training:
+  num_runs_per_condition: 3
+  max_steps: 60
+  batch_size: 8
+  micro_batch_size: 2
+  group_size: 4
+  lr: 1.0e-5
+  kl_coef: 0.05
+  clip_eps: 0.2
+  temperature: 0.8
+  max_grad_norm: 1.0
+  checkpoint_interval_steps: 10
+  supplemental_near_change_interval: 5
+  candidate_change_delta: 0.05
+  eval_max_examples: 64

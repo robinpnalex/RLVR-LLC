@@ -1,0 +1,1122 @@
+{
+  "condition": "rlvr",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "prepared_checkpoint_path": "/mnt/ubuntu/aaai_rlvr_llc/checkpoints/prepared/model.safetensors",
+  "prepared_checkpoint_hash": "f9fa9a6504ce01d0caade5b0dc73e5a01f0e9a13197eb3d37f58b638d866b91e",
+  "runs": [
+    {
+      "run_id": "rlvr_s42",
+      "condition": "rlvr",
+      "seed": 42,
+      "total_tokens_seen": 60226,
+      "saved_regular_checkpoints": 6,
+      "saved_supplemental_checkpoints": 3,
+      "history": [
+        {
+          "step": 1,
+          "loss": 5.0061516327915e-06,
+          "metric": 0.6875,
+          "tokens_seen": 995
+        },
+        {
+          "step": 2,
+          "loss": 0.00046297728920308145,
+          "metric": 0.53125,
+          "tokens_seen": 2003
+        },
+        {
+          "step": 3,
+          "loss": 0.0021254846714100495,
+          "metric": 0.40625,
+          "tokens_seen": 3014
+        },
+        {
+          "step": 4,
+          "loss": 0.0017385383835879509,
+          "metric": 0.59375,
+          "tokens_seen": 4012
+        },
+        {
+          "step": 5,
+          "loss": 0.0012668743050312514,
+          "metric": 0.625,
+          "tokens_seen": 5016
+        },
+        {
+          "step": 6,
+          "loss": 0.0008840478371894278,
+          "metric": 0.3125,
+          "tokens_seen": 6020
+        },
+        {
+          "step": 7,
+          "loss": 0.001999405672222565,
+          "metric": 0.46875,
+          "tokens_seen": 7029
+        },
+        {
+          "step": 8,
+          "loss": 0.0010410231307105278,
+          "metric": 0.59375,
+          "tokens_seen": 8030
+        },
+        {
+          "step": 9,
+          "loss": 0.0034189062894256494,
+          "metric": 0.53125,
+          "tokens_seen": 9035
+        },
+        {
+          "step": 10,
+          "loss": 0.0025147185242531123,
+          "metric": 0.5,
+          "tokens_seen": 10040
+        },
+        {
+          "step": 11,
+          "loss": 0.0012945668754582584,
+          "metric": 0.65625,
+          "tokens_seen": 11039
+        },
+        {
+          "step": 12,
+          "loss": 0.0026089690204571525,
+          "metric": 0.65625,
+          "tokens_seen": 12040
+        },
+        {
+          "step": 13,
+          "loss": 0.0029277233993525442,
+          "metric": 0.4375,
+          "tokens_seen": 13050
+        },
+        {
+          "step": 14,
+          "loss": 0.0036068778154003667,
+          "metric": 0.375,
+          "tokens_seen": 14067
+        },
+        {
+          "step": 15,
+          "loss": 0.003358951024893031,
+          "metric": 0.4375,
+          "tokens_seen": 15065
+        },
+        {
+          "step": 16,
+          "loss": 0.0016920336590260376,
+          "metric": 0.71875,
+          "tokens_seen": 16061
+        },
+        {
+          "step": 17,
+          "loss": 0.0007348577332777495,
+          "metric": 0.65625,
+          "tokens_seen": 17065
+        },
+        {
+          "step": 18,
+          "loss": 0.006587876205230714,
+          "metric": 0.25,
+          "tokens_seen": 18067
+        },
+        {
+          "step": 19,
+          "loss": 0.004102358653653937,
+          "metric": 0.59375,
+          "tokens_seen": 19063
+        },
+        {
+          "step": 20,
+          "loss": 0.004842883746960069,
+          "metric": 0.59375,
+          "tokens_seen": 20058
+        },
+        {
+          "step": 21,
+          "loss": 0.0018307369464309886,
+          "metric": 0.5,
+          "tokens_seen": 21070
+        },
+        {
+          "step": 22,
+          "loss": 0.0010441288598599385,
+          "metric": 0.875,
+          "tokens_seen": 22062
+        },
+        {
+          "step": 23,
+          "loss": 0.0024994310454076185,
+          "metric": 0.46875,
+          "tokens_seen": 23073
+        },
+        {
+          "step": 24,
+          "loss": 0.0020916189474746716,
+          "metric": 0.375,
+          "tokens_seen": 24078
+        },
+        {
+          "step": 25,
+          "loss": 0.0039571755869474146,
+          "metric": 0.5625,
+          "tokens_seen": 25082
+        },
+        {
+          "step": 26,
+          "loss": 0.003941215414670296,
+          "metric": 0.46875,
+          "tokens_seen": 26090
+        },
+        {
+          "step": 27,
+          "loss": 0.0005303611700355759,
+          "metric": 0.65625,
+          "tokens_seen": 27094
+        },
+        {
+          "step": 28,
+          "loss": 0.004174669462827296,
+          "metric": 0.59375,
+          "tokens_seen": 28098
+        },
+        {
+          "step": 29,
+          "loss": 0.006093507854529889,
+          "metric": 0.4375,
+          "tokens_seen": 29114
+        },
+        {
+          "step": 30,
+          "loss": 0.004028628009564272,
+          "metric": 0.59375,
+          "tokens_seen": 30123
+        },
+        {
+          "step": 31,
+          "loss": 0.0019218208519760083,
+          "metric": 0.625,
+          "tokens_seen": 31127
+        },
+        {
+          "step": 32,
+          "loss": 0.00332995360440691,
+          "metric": 0.25,
+          "tokens_seen": 32135
+        },
+        {
+          "step": 33,
+          "loss": 0.0011264703252891195,
+          "metric": 0.5,
+          "tokens_seen": 33135
+        },
+        {
+          "step": 34,
+          "loss": 0.0002885795097427035,
+          "metric": 0.90625,
+          "tokens_seen": 34131
+        },
+        {
+          "step": 35,
+          "loss": 0.000959002840318135,
+          "metric": 0.125,
+          "tokens_seen": 35143
+        },
+        {
+          "step": 36,
+          "loss": 0.0012913913092233997,
+          "metric": 0.75,
+          "tokens_seen": 36139
+        },
+        {
+          "step": 37,
+          "loss": 0.002476730109037817,
+          "metric": 0.28125,
+          "tokens_seen": 37147
+        },
+        {
+          "step": 38,
+          "loss": 0.000975091390387206,
+          "metric": 0.625,
+          "tokens_seen": 38147
+        },
+        {
+          "step": 39,
+          "loss": 0.0009429002902834327,
+          "metric": 0.625,
+          "tokens_seen": 39147
+        },
+        {
+          "step": 40,
+          "loss": 0.0007912621917967044,
+          "metric": 0.34375,
+          "tokens_seen": 40158
+        },
+        {
+          "step": 41,
+          "loss": 0.0005136301206221106,
+          "metric": 0.53125,
+          "tokens_seen": 41166
+        },
+        {
+          "step": 42,
+          "loss": 0.003338101254485082,
+          "metric": 0.5,
+          "tokens_seen": 42170
+        },
+        {
+          "step": 43,
+          "loss": 0.0022931207677174825,
+          "metric": 0.5625,
+          "tokens_seen": 43186
+        },
+        {
+          "step": 44,
+          "loss": 0.0014796473628848616,
+          "metric": 0.5,
+          "tokens_seen": 44190
+        },
+        {
+          "step": 45,
+          "loss": 0.0005513467122000293,
+          "metric": 0.5,
+          "tokens_seen": 45186
+        },
+        {
+          "step": 46,
+          "loss": 0.0012202569682813191,
+          "metric": 0.40625,
+          "tokens_seen": 46193
+        },
+        {
+          "step": 47,
+          "loss": 0.0008469855890780309,
+          "metric": 0.6875,
+          "tokens_seen": 47197
+        },
+        {
+          "step": 48,
+          "loss": 0.0019709116086232825,
+          "metric": 0.15625,
+          "tokens_seen": 48201
+        },
+        {
+          "step": 49,
+          "loss": 0.0008284478308269172,
+          "metric": 0.75,
+          "tokens_seen": 49201
+        },
+        {
+          "step": 50,
+          "loss": 0.0009519636651020846,
+          "metric": 0.65625,
+          "tokens_seen": 50209
+        },
+        {
+          "step": 51,
+          "loss": 0.0016613543366474914,
+          "metric": 0.375,
+          "tokens_seen": 51221
+        },
+        {
+          "step": 52,
+          "loss": 0.01341718933986158,
+          "metric": 0.625,
+          "tokens_seen": 52221
+        },
+        {
+          "step": 53,
+          "loss": 0.0018605203699735284,
+          "metric": 0.625,
+          "tokens_seen": 53217
+        },
+        {
+          "step": 54,
+          "loss": 0.005067326070729905,
+          "metric": 0.53125,
+          "tokens_seen": 54217
+        },
+        {
+          "step": 55,
+          "loss": 0.0009970004139177036,
+          "metric": 0.5625,
+          "tokens_seen": 55217
+        },
+        {
+          "step": 56,
+          "loss": 0.0017338491338705353,
+          "metric": 0.65625,
+          "tokens_seen": 56225
+        },
+        {
+          "step": 57,
+          "loss": 0.0009369361071094318,
+          "metric": 0.6875,
+          "tokens_seen": 57221
+        },
+        {
+          "step": 58,
+          "loss": 0.0010658236900553675,
+          "metric": 0.75,
+          "tokens_seen": 58221
+        },
+        {
+          "step": 59,
+          "loss": 0.008311928253533551,
+          "metric": 0.25,
+          "tokens_seen": 59226
+        },
+        {
+          "step": 60,
+          "loss": 0.0015642844305148174,
+          "metric": 0.6875,
+          "tokens_seen": 60226
+        }
+      ]
+    },
+    {
+      "run_id": "rlvr_s43",
+      "condition": "rlvr",
+      "seed": 43,
+      "total_tokens_seen": 60119,
+      "saved_regular_checkpoints": 6,
+      "saved_supplemental_checkpoints": 4,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.488078703625888e-06,
+          "metric": 0.40625,
+          "tokens_seen": 1009
+        },
+        {
+          "step": 2,
+          "loss": 0.0013493746164670029,
+          "metric": 0.375,
+          "tokens_seen": 2023
+        },
+        {
+          "step": 3,
+          "loss": 0.0040264884513590005,
+          "metric": 0.40625,
+          "tokens_seen": 3033
+        },
+        {
+          "step": 4,
+          "loss": 0.005841683237122197,
+          "metric": 0.4375,
+          "tokens_seen": 4036
+        },
+        {
+          "step": 5,
+          "loss": 0.002844714430921158,
+          "metric": 0.4375,
+          "tokens_seen": 5040
+        },
+        {
+          "step": 6,
+          "loss": 0.0077907675115511665,
+          "metric": 0.25,
+          "tokens_seen": 6057
+        },
+        {
+          "step": 7,
+          "loss": 0.002012028444596581,
+          "metric": 0.65625,
+          "tokens_seen": 7061
+        },
+        {
+          "step": 8,
+          "loss": 0.0023677630695146945,
+          "metric": 0.78125,
+          "tokens_seen": 8054
+        },
+        {
+          "step": 9,
+          "loss": 0.001564041000619909,
+          "metric": 0.375,
+          "tokens_seen": 9062
+        },
+        {
+          "step": 10,
+          "loss": 0.001507481679027478,
+          "metric": 0.78125,
+          "tokens_seen": 10058
+        },
+        {
+          "step": 11,
+          "loss": 0.002149657316294906,
+          "metric": 0.65625,
+          "tokens_seen": 11056
+        },
+        {
+          "step": 12,
+          "loss": 0.001564981107321728,
+          "metric": 0.75,
+          "tokens_seen": 12051
+        },
+        {
+          "step": 13,
+          "loss": 0.0023202410238809534,
+          "metric": 0.5,
+          "tokens_seen": 13043
+        },
+        {
+          "step": 14,
+          "loss": 0.0018280799093872702,
+          "metric": 0.5,
+          "tokens_seen": 14046
+        },
+        {
+          "step": 15,
+          "loss": 0.00643388611320006,
+          "metric": 0.375,
+          "tokens_seen": 15048
+        },
+        {
+          "step": 16,
+          "loss": 0.0034357703270870843,
+          "metric": 0.53125,
+          "tokens_seen": 16049
+        },
+        {
+          "step": 17,
+          "loss": 0.0011207057091269235,
+          "metric": 0.59375,
+          "tokens_seen": 17049
+        },
+        {
+          "step": 18,
+          "loss": 0.0007185314139519505,
+          "metric": 0.65625,
+          "tokens_seen": 18041
+        },
+        {
+          "step": 19,
+          "loss": 0.002787631090541254,
+          "metric": 0.28125,
+          "tokens_seen": 19041
+        },
+        {
+          "step": 20,
+          "loss": 0.0009505538393455026,
+          "metric": 0.625,
+          "tokens_seen": 20037
+        },
+        {
+          "step": 21,
+          "loss": 0.002892726350182784,
+          "metric": 0.53125,
+          "tokens_seen": 21045
+        },
+        {
+          "step": 22,
+          "loss": 0.0008314255914569912,
+          "metric": 0.625,
+          "tokens_seen": 22044
+        },
+        {
+          "step": 23,
+          "loss": 0.0005199941749651771,
+          "metric": 0.78125,
+          "tokens_seen": 23044
+        },
+        {
+          "step": 24,
+          "loss": 0.0004077570296203703,
+          "metric": 0.84375,
+          "tokens_seen": 24041
+        },
+        {
+          "step": 25,
+          "loss": 0.0012436549841368105,
+          "metric": 0.40625,
+          "tokens_seen": 25044
+        },
+        {
+          "step": 26,
+          "loss": 0.0015112590472199372,
+          "metric": 0.65625,
+          "tokens_seen": 26044
+        },
+        {
+          "step": 27,
+          "loss": 0.0015711341993664973,
+          "metric": 0.65625,
+          "tokens_seen": 27048
+        },
+        {
+          "step": 28,
+          "loss": 0.0009809172231598495,
+          "metric": 0.6875,
+          "tokens_seen": 28052
+        },
+        {
+          "step": 29,
+          "loss": 0.0011508295965541038,
+          "metric": 0.71875,
+          "tokens_seen": 29053
+        },
+        {
+          "step": 30,
+          "loss": 0.0010688467350519204,
+          "metric": 0.375,
+          "tokens_seen": 30049
+        },
+        {
+          "step": 31,
+          "loss": 0.002491808755621605,
+          "metric": 0.5625,
+          "tokens_seen": 31050
+        },
+        {
+          "step": 32,
+          "loss": 0.0012435532512427017,
+          "metric": 0.40625,
+          "tokens_seen": 32063
+        },
+        {
+          "step": 33,
+          "loss": 0.0008620421099294617,
+          "metric": 0.75,
+          "tokens_seen": 33057
+        },
+        {
+          "step": 34,
+          "loss": 0.0007016759807356721,
+          "metric": 0.65625,
+          "tokens_seen": 34055
+        },
+        {
+          "step": 35,
+          "loss": 0.001746628365253855,
+          "metric": 0.46875,
+          "tokens_seen": 35062
+        },
+        {
+          "step": 36,
+          "loss": 0.0027279307923890883,
+          "metric": 0.3125,
+          "tokens_seen": 36075
+        },
+        {
+          "step": 37,
+          "loss": 0.001735763053034134,
+          "metric": 0.3125,
+          "tokens_seen": 37082
+        },
+        {
+          "step": 38,
+          "loss": 0.0006263223258429207,
+          "metric": 0.65625,
+          "tokens_seen": 38082
+        },
+        {
+          "step": 39,
+          "loss": 0.0014442064475588268,
+          "metric": 0.71875,
+          "tokens_seen": 39070
+        },
+        {
+          "step": 40,
+          "loss": 0.0029860389972782286,
+          "metric": 0.4375,
+          "tokens_seen": 40072
+        },
+        {
+          "step": 41,
+          "loss": 0.001987940393973986,
+          "metric": 0.625,
+          "tokens_seen": 41072
+        },
+        {
+          "step": 42,
+          "loss": 0.005956273630090436,
+          "metric": 0.65625,
+          "tokens_seen": 42073
+        },
+        {
+          "step": 43,
+          "loss": 0.002175922792730489,
+          "metric": 0.4375,
+          "tokens_seen": 43077
+        },
+        {
+          "step": 44,
+          "loss": 0.002236409405441009,
+          "metric": 0.78125,
+          "tokens_seen": 44077
+        },
+        {
+          "step": 45,
+          "loss": 0.003068090129090706,
+          "metric": 0.21875,
+          "tokens_seen": 45089
+        },
+        {
+          "step": 46,
+          "loss": 0.0012067245324942633,
+          "metric": 0.5,
+          "tokens_seen": 46089
+        },
+        {
+          "step": 47,
+          "loss": 0.001944759538218932,
+          "metric": 0.6875,
+          "tokens_seen": 47093
+        },
+        {
+          "step": 48,
+          "loss": 0.0017430638658879616,
+          "metric": 0.78125,
+          "tokens_seen": 48097
+        },
+        {
+          "step": 49,
+          "loss": 0.0011682435097100097,
+          "metric": 0.625,
+          "tokens_seen": 49097
+        },
+        {
+          "step": 50,
+          "loss": 0.001182084206448053,
+          "metric": 0.625,
+          "tokens_seen": 50093
+        },
+        {
+          "step": 51,
+          "loss": 0.002469408289016428,
+          "metric": 0.625,
+          "tokens_seen": 51097
+        },
+        {
+          "step": 52,
+          "loss": 0.0023872801630204776,
+          "metric": 0.65625,
+          "tokens_seen": 52105
+        },
+        {
+          "step": 53,
+          "loss": 0.0008631473465356976,
+          "metric": 0.5,
+          "tokens_seen": 53113
+        },
+        {
+          "step": 54,
+          "loss": 0.0014509034294860612,
+          "metric": 0.71875,
+          "tokens_seen": 54117
+        },
+        {
+          "step": 55,
+          "loss": 0.0008272470577139757,
+          "metric": 0.6875,
+          "tokens_seen": 55124
+        },
+        {
+          "step": 56,
+          "loss": 0.004436587352302013,
+          "metric": 0.59375,
+          "tokens_seen": 56127
+        },
+        {
+          "step": 57,
+          "loss": 0.0012427540021917594,
+          "metric": 0.875,
+          "tokens_seen": 57123
+        },
+        {
+          "step": 58,
+          "loss": 0.003507405368509353,
+          "metric": 0.25,
+          "tokens_seen": 58127
+        },
+        {
+          "step": 59,
+          "loss": 0.001061172431036539,
+          "metric": 0.71875,
+          "tokens_seen": 59120
+        },
+        {
+          "step": 60,
+          "loss": 0.0004619102996912261,
+          "metric": 0.8125,
+          "tokens_seen": 60119
+        }
+      ]
+    },
+    {
+      "run_id": "rlvr_s44",
+      "condition": "rlvr",
+      "seed": 44,
+      "total_tokens_seen": 60206,
+      "saved_regular_checkpoints": 6,
+      "saved_supplemental_checkpoints": 6,
+      "history": [
+        {
+          "step": 1,
+          "loss": 9.606645796855773e-06,
+          "metric": 0.40625,
+          "tokens_seen": 1000
+        },
+        {
+          "step": 2,
+          "loss": 0.00226180085201122,
+          "metric": 0.34375,
+          "tokens_seen": 2002
+        },
+        {
+          "step": 3,
+          "loss": 0.002924151258866914,
+          "metric": 0.28125,
+          "tokens_seen": 3003
+        },
+        {
+          "step": 4,
+          "loss": 0.0029982727701280965,
+          "metric": 0.5,
+          "tokens_seen": 4007
+        },
+        {
+          "step": 5,
+          "loss": 0.005047938287134457,
+          "metric": 0.03125,
+          "tokens_seen": 5015
+        },
+        {
+          "step": 6,
+          "loss": 0.0008428264727626811,
+          "metric": 0.5,
+          "tokens_seen": 6015
+        },
+        {
+          "step": 7,
+          "loss": 0.0013034174717176938,
+          "metric": 0.34375,
+          "tokens_seen": 7015
+        },
+        {
+          "step": 8,
+          "loss": 0.0005124214285388007,
+          "metric": 0.65625,
+          "tokens_seen": 8008
+        },
+        {
+          "step": 9,
+          "loss": 0.0018899612133509436,
+          "metric": 0.1875,
+          "tokens_seen": 9015
+        },
+        {
+          "step": 10,
+          "loss": 0.0009115923326135089,
+          "metric": 0.5,
+          "tokens_seen": 10015
+        },
+        {
+          "step": 11,
+          "loss": 0.0017559789539518533,
+          "metric": 0.375,
+          "tokens_seen": 11021
+        },
+        {
+          "step": 12,
+          "loss": 0.002122020001195324,
+          "metric": 0.28125,
+          "tokens_seen": 12028
+        },
+        {
+          "step": 13,
+          "loss": 0.0005586321025248253,
+          "metric": 0.5,
+          "tokens_seen": 13030
+        },
+        {
+          "step": 14,
+          "loss": 0.0008275251911982195,
+          "metric": 0.5,
+          "tokens_seen": 14035
+        },
+        {
+          "step": 15,
+          "loss": 0.00143020572761543,
+          "metric": 0.25,
+          "tokens_seen": 15039
+        },
+        {
+          "step": 16,
+          "loss": 0.0007832895871615619,
+          "metric": 0.46875,
+          "tokens_seen": 16049
+        },
+        {
+          "step": 17,
+          "loss": 0.00010337957553474553,
+          "metric": 0.90625,
+          "tokens_seen": 17045
+        },
+        {
+          "step": 18,
+          "loss": 0.0016790715199022088,
+          "metric": 0.4375,
+          "tokens_seen": 18050
+        },
+        {
+          "step": 19,
+          "loss": 0.000909241266981553,
+          "metric": 0.625,
+          "tokens_seen": 19050
+        },
+        {
+          "step": 20,
+          "loss": 0.0017139649255568656,
+          "metric": 0.375,
+          "tokens_seen": 20047
+        },
+        {
+          "step": 21,
+          "loss": 0.001311472019096982,
+          "metric": 0.625,
+          "tokens_seen": 21047
+        },
+        {
+          "step": 22,
+          "loss": 0.001387303424280617,
+          "metric": 0.625,
+          "tokens_seen": 22047
+        },
+        {
+          "step": 23,
+          "loss": 0.000994046019968664,
+          "metric": 0.34375,
+          "tokens_seen": 23059
+        },
+        {
+          "step": 24,
+          "loss": 0.002274478863682816,
+          "metric": 0.53125,
+          "tokens_seen": 24067
+        },
+        {
+          "step": 25,
+          "loss": 0.0012732525381125015,
+          "metric": 0.4375,
+          "tokens_seen": 25072
+        },
+        {
+          "step": 26,
+          "loss": 0.0012456434333216748,
+          "metric": 0.625,
+          "tokens_seen": 26076
+        },
+        {
+          "step": 27,
+          "loss": 0.0013515681157514337,
+          "metric": 0.59375,
+          "tokens_seen": 27080
+        },
+        {
+          "step": 28,
+          "loss": 0.002112163315359794,
+          "metric": 0.40625,
+          "tokens_seen": 28088
+        },
+        {
+          "step": 29,
+          "loss": 0.000972450045082951,
+          "metric": 0.4375,
+          "tokens_seen": 29100
+        },
+        {
+          "step": 30,
+          "loss": 0.005046241375566751,
+          "metric": 0.4375,
+          "tokens_seen": 30104
+        },
+        {
+          "step": 31,
+          "loss": 0.0003081140830545337,
+          "metric": 0.71875,
+          "tokens_seen": 31104
+        },
+        {
+          "step": 32,
+          "loss": 0.0005020728167437483,
+          "metric": 0.53125,
+          "tokens_seen": 32108
+        },
+        {
+          "step": 33,
+          "loss": 0.001087060324380218,
+          "metric": 0.5,
+          "tokens_seen": 33112
+        },
+        {
+          "step": 34,
+          "loss": 0.0019619111247379806,
+          "metric": 0.59375,
+          "tokens_seen": 34116
+        },
+        {
+          "step": 35,
+          "loss": 0.0009108853219004232,
+          "metric": 0.71875,
+          "tokens_seen": 35114
+        },
+        {
+          "step": 36,
+          "loss": 0.0006432495679291605,
+          "metric": 0.78125,
+          "tokens_seen": 36110
+        },
+        {
+          "step": 37,
+          "loss": 0.002224641112206882,
+          "metric": 0.5,
+          "tokens_seen": 37118
+        },
+        {
+          "step": 38,
+          "loss": 0.0004241944302521006,
+          "metric": 0.53125,
+          "tokens_seen": 38114
+        },
+        {
+          "step": 39,
+          "loss": 0.00885059505958452,
+          "metric": 0.6875,
+          "tokens_seen": 39114
+        },
+        {
+          "step": 40,
+          "loss": 0.0013937112163375787,
+          "metric": 0.59375,
+          "tokens_seen": 40120
+        },
+        {
+          "step": 41,
+          "loss": 0.0008467061325063696,
+          "metric": 0.5,
+          "tokens_seen": 41120
+        },
+        {
+          "step": 42,
+          "loss": 0.0008158140212799481,
+          "metric": 0.625,
+          "tokens_seen": 42128
+        },
+        {
+          "step": 43,
+          "loss": 0.003516866332574864,
+          "metric": 0.34375,
+          "tokens_seen": 43132
+        },
+        {
+          "step": 44,
+          "loss": 0.001697233535196574,
+          "metric": 0.5,
+          "tokens_seen": 44136
+        },
+        {
+          "step": 45,
+          "loss": 0.0006071973939469899,
+          "metric": 0.78125,
+          "tokens_seen": 45148
+        },
+        {
+          "step": 46,
+          "loss": 0.0008411569803001839,
+          "metric": 0.71875,
+          "tokens_seen": 46144
+        },
+        {
+          "step": 47,
+          "loss": 0.0005141783942690381,
+          "metric": 0.65625,
+          "tokens_seen": 47147
+        },
+        {
+          "step": 48,
+          "loss": 0.0007367365964228156,
+          "metric": 0.5,
+          "tokens_seen": 48151
+        },
+        {
+          "step": 49,
+          "loss": 0.0021009230063100404,
+          "metric": 0.25,
+          "tokens_seen": 49159
+        },
+        {
+          "step": 50,
+          "loss": 0.0016043101236391522,
+          "metric": 0.59375,
+          "tokens_seen": 50159
+        },
+        {
+          "step": 51,
+          "loss": 0.0011429799651523354,
+          "metric": 0.5,
+          "tokens_seen": 51159
+        },
+        {
+          "step": 52,
+          "loss": 0.0004942786686115141,
+          "metric": 0.5,
+          "tokens_seen": 52159
+        },
+        {
+          "step": 53,
+          "loss": 0.00033585846267669694,
+          "metric": 0.875,
+          "tokens_seen": 53155
+        },
+        {
+          "step": 54,
+          "loss": 0.001602381394150143,
+          "metric": 0.5625,
+          "tokens_seen": 54167
+        },
+        {
+          "step": 55,
+          "loss": 0.0005907156839839445,
+          "metric": 0.625,
+          "tokens_seen": 55175
+        },
+        {
+          "step": 56,
+          "loss": 0.0012530955491456552,
+          "metric": 0.4375,
+          "tokens_seen": 56179
+        },
+        {
+          "step": 57,
+          "loss": 0.0016136511621880345,
+          "metric": 0.3125,
+          "tokens_seen": 57194
+        },
+        {
+          "step": 58,
+          "loss": 0.00107748170864852,
+          "metric": 0.6875,
+          "tokens_seen": 58198
+        },
+        {
+          "step": 59,
+          "loss": 0.0014704746795359824,
+          "metric": 0.5,
+          "tokens_seen": 59202
+        },
+        {
+          "step": 60,
+          "loss": 0.0016153253918673727,
+          "metric": 0.6875,
+          "tokens_seen": 60206
+        }
+      ]
+    }
+  ]
+}

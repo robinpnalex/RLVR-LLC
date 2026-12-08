@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aaai-rlvr-llc"
+version = "0.1.0"
+description = "How Reinforcement Learning Changes Model Circuits: Testing Refined Local Learning Coefficients"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Robin Punnen Alex", email = "robinalexpnn@gmail.com" },
+]
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.45",
+    "transformer-lens>=2.0",
+    "trl>=0.11",
+    "accelerate>=0.34",
+    "datasets>=2.20",
+    "devinterp>=0.2",
+    "bitsandbytes>=0.43",
+    "ruptures>=1.1",
+    "einops>=0.7",
+    "scipy>=1.11",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=15.0",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "pytest>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aaai_rlvr_llc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+markers = [
+    "gpu: tests requiring a supported CUDA-capable GPU (sm_86)",
+    "slow: long-running integration or E2E tests",
+    "remote: tests expecting /mnt/sdb1 remote storage",
+]

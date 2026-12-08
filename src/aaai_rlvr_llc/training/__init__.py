@@ -1,0 +1,73 @@
+"""Pretrained model calibration, branched GRPO vs. SFT training, and checkpoint manifests."""
+
+from aaai_rlvr_llc.training.calibration import (
+    evaluate_grpo_calibration,
+    validate_model_tier,
+    verify_unique_answer_format,
+)
+from aaai_rlvr_llc.training.comparison import (
+    compute_training_comparison,
+    validate_comparison_summary,
+)
+from aaai_rlvr_llc.training.manifest import (
+    ALLOWED_MANIFEST_CONDITIONS,
+    compute_canonical_sha256,
+    compute_file_sha256,
+    extract_manifest_entries,
+    load_manifest,
+    save_manifest_atomic,
+    validate_manifest,
+)
+from aaai_rlvr_llc.training.trainer import (
+    ToyAttentionHead,
+    ToyMLP,
+    ToyMultiHeadAttention,
+    ToySmokeCausalLM,
+    ToySmokeTokenizer,
+    ToyTransformerBlock,
+    build_backbone_and_tokenizer,
+    configure_hf_cache_env,
+    evaluate_model_on_split,
+    grpo_train_step,
+    load_backbone_from_checkpoint,
+    load_split_records,
+    resolve_device_and_dtype,
+    run_branched_condition,
+    run_brief_sft_preparation,
+    sample_grpo_calibration_groups,
+    save_backbone_checkpoint,
+    sft_train_step,
+)
+
+__all__ = [
+    "ALLOWED_MANIFEST_CONDITIONS",
+    "ToyAttentionHead",
+    "ToyMLP",
+    "ToyMultiHeadAttention",
+    "ToySmokeCausalLM",
+    "ToySmokeTokenizer",
+    "ToyTransformerBlock",
+    "build_backbone_and_tokenizer",
+    "compute_canonical_sha256",
+    "compute_file_sha256",
+    "compute_training_comparison",
+    "configure_hf_cache_env",
+    "evaluate_grpo_calibration",
+    "evaluate_model_on_split",
+    "extract_manifest_entries",
+    "grpo_train_step",
+    "load_backbone_from_checkpoint",
+    "load_manifest",
+    "load_split_records",
+    "resolve_device_and_dtype",
+    "run_branched_condition",
+    "run_brief_sft_preparation",
+    "sample_grpo_calibration_groups",
+    "save_backbone_checkpoint",
+    "save_manifest_atomic",
+    "sft_train_step",
+    "validate_comparison_summary",
+    "validate_manifest",
+    "validate_model_tier",
+    "verify_unique_answer_format",
+]

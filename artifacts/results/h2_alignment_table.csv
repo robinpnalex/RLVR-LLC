@@ -1,0 +1,7 @@
+objective,method,matches,missed_causal_changes,unmatched_signals,precision,recall,f1,null_f1_mean,empirical_p_value
+nll,refined_llc,2,390,1,0.666667,0.005102,0.010127,0.014177,0.985075
+nll,baseline_reward,60,332,1020,0.055556,0.153061,0.081522,,
+nll,baseline_evenly_spaced,92,300,2069,0.042573,0.234694,0.072072,,
+regret,refined_llc,0,392,0,0.0,0.0,0.0,0.0,1.0
+regret,baseline_reward,60,332,1020,0.055556,0.153061,0.081522,,
+regret,baseline_evenly_spaced,92,300,2068,0.042593,0.234694,0.0721,,

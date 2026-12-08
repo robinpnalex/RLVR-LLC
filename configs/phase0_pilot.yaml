@@ -1,0 +1,88 @@
+seed: 42
+seeds: [42, 43, 44]
+device: cuda
+dtype: float32
+
+paths:
+  remote_root: /mnt/ubuntu/aaai_rlvr_llc
+  hf_cache_dir: /mnt/ubuntu/aaai_rlvr_llc/hf_cache
+  data_dir: /mnt/ubuntu/aaai_rlvr_llc/outputs/phase0/data
+  checkpoints_dir: /mnt/ubuntu/aaai_rlvr_llc/checkpoints/phase0
+  manifest_path: /mnt/ubuntu/aaai_rlvr_llc/checkpoints/phase0/manifest.json
+  logs_dir: /mnt/ubuntu/aaai_rlvr_llc/logs/phase0
+  outputs_dir: /mnt/ubuntu/aaai_rlvr_llc/outputs/phase0
+  artifacts_dir: artifacts
+  results_dir: artifacts/results
+  failure_cases_dir: artifacts/failure_cases
+  preregistration_path: artifacts/preregistration.json
+
+task:
+  name: toy_algebraic_base_addition
+  base: 7
+  num_digits: 2
+  train_size: 256
+  calibration_size: 64
+  discovery_size: 64
+  eval_size: 64
+  related_size: 64
+  contrast_size: 48
+
+model:
+  type: toy_transformer
+  d_model: 64
+  n_layers: 2
+  n_heads: 4
+  d_head: 16
+  d_mlp: 128
+  vocab_size: 64
+  max_seq_len: 48
+
+training:
+  sft_steps: 200
+  rlvr_steps: 40
+  batch_size: 16
+  group_size: 4
+  lr: 3.0e-3
+  kl_coef: 0.05
+  checkpoint_interval_steps: 10
+  num_runs_per_condition: 3
+  fallback_mode: false
+
+sgld:
+  num_chains: 4
+  num_burnin_steps: 20
+  num_draws: 40
+  gamma_grid: [10.0, 50.0, 200.0]
+  nll:
+    lr: 1.0e-4
+    n_beta: 30.0
+    gamma: 50.0
+    num_chains: 4
+    burnin: 20
+    draws: 40
+  regret:
+    lr: 1.0e-4
+    n_beta: 50.0
+    gamma: 50.0
+    num_chains: 4
+    burnin: 20
+    draws: 40
+  nbeta0_separation_threshold: 0.05
+  max_chain_cv: 0.5
+
+preregistration:
+  matching_window_checkpoints: 1
+  max_candidate_components: 6
+  change_point_rule:
+    llc:
+      method: zscore_delta
+      statistic: llc_mean
+      threshold: 1.5
+      min_delta: 0.1
+      persistence_steps: 1
+    causal:
+      method: zscore_delta
+      statistic: effect_mean
+      threshold: 1.5
+      min_delta: 0.05
+      persistence_steps: 1

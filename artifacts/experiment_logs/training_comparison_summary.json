@@ -1,0 +1,56 @@
+{
+  "matched_performance": {
+    "regime": "matched_performance",
+    "performance_metric": "eval_acc",
+    "target_eval_acc": 0.578125,
+    "conditions": {
+      "rlvr": {
+        "num_seeds": 3,
+        "seeds_reached_target": 2,
+        "mean_tokens_to_target": 43484.0,
+        "std_tokens_to_target": 17074.471372978627,
+        "mean_steps_to_target": 43.333333333333336,
+        "mean_achieved_acc": 0.5729166666666666,
+        "mean_achieved_reward": 0.5729166666666666
+      },
+      "sft": {
+        "num_seeds": 3,
+        "seeds_reached_target": 3,
+        "mean_tokens_to_target": 2512.6666666666665,
+        "std_tokens_to_target": 2.0548046676563256,
+        "mean_steps_to_target": 10.0,
+        "mean_achieved_acc": 0.59375,
+        "mean_achieved_reward": 0.59375
+      }
+    },
+    "tokens_saved_rlvr_vs_sft": -40971.333333333336,
+    "compute_ratio_rlvr_over_sft": 17.305916688776865
+  },
+  "matched_compute": {
+    "regime": "matched_compute",
+    "budget_metric": "tokens_seen",
+    "target_tokens_seen": 15087,
+    "conditions": {
+      "rlvr": {
+        "num_seeds": 3,
+        "mean_eval_acc": 0.515625,
+        "std_eval_acc": 0.02551551815399144,
+        "mean_eval_reward": 0.515625,
+        "std_eval_reward": 0.02551551815399144,
+        "mean_tokens_seen": 15050.666666666666,
+        "mean_step": 15.0
+      },
+      "sft": {
+        "num_seeds": 3,
+        "mean_eval_acc": 0.828125,
+        "std_eval_acc": 0.02551551815399144,
+        "mean_eval_reward": 0.828125,
+        "std_eval_reward": 0.02551551815399144,
+        "mean_tokens_seen": 15069.333333333334,
+        "mean_step": 60.0
+      }
+    },
+    "acc_delta_rlvr_minus_sft": -0.3125,
+    "reward_delta_rlvr_minus_sft": -0.3125
+  }
+}

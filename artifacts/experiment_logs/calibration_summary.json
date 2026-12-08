@@ -1,0 +1,18 @@
+{
+  "condition": "rlvr",
+  "model_name_or_path": "Qwen/Qwen2.5-0.5B",
+  "unique_answer_format": true,
+  "baseline_acc": 0.0,
+  "baseline_reward": 0.0,
+  "mixed_group_fraction": 0.0,
+  "needs_sft_prep": true,
+  "mean_reward": 0.0,
+  "zero_variance": true,
+  "room_for_improvement": 1.0,
+  "min_mixed_reward_fraction": 0.1,
+  "brief_sft_prep_steps_executed": 20,
+  "checkpoint_interval_steps": 10,
+  "max_candidate_components": 6,
+  "prepared_checkpoint_path": "/mnt/ubuntu/aaai_rlvr_llc/checkpoints/prepared/model.safetensors",
+  "prepared_checkpoint_hash": "f9fa9a6504ce01d0caade5b0dc73e5a01f0e9a13197eb3d37f58b638d866b91e"
+}
