@@ -1,18 +1,22 @@
 # How Reinforcement Learning Changes Model Circuits: Testing Refined Local Learning Coefficients
 
-Reproducible experimental pipeline (Phases 0–5) combining causal circuit analysis with refined Local Learning Coefficients (component-refined `wrLLC`, data-refined `drLLC`, and joint `wdrLLC`, using both Expected Regret $R(\theta)$ with EOS termination and NLL) across RLVR (GRPO) vs. SFT checkpoints on verifiable arithmetic tasks.
+Reproducible experimental pipeline (Phases 0–5) combining causal circuit analysis with refined Local Learning Coefficients (component-refined `wrLLC`, data-refined `drLLC`, and joint `wdrLLC`, using both Expected Regret $R(\theta) = \mathbb{E}_x[1 - p_\theta(y^*(x) \mid x)]$ with EOS termination and NLL) across RLVR (GRPO) vs. SFT checkpoints on verifiable arithmetic tasks.
 
-Evaluates three hypotheses per `research-proposal.pdf`:
-- **H2 (Primary)**: Refined LLC changes identify when and where causal roles change (tested against reward, evenly spaced, and shifted-timeline baselines).
-- **H1 (Mechanistic Pattern)**: RLVR mainly strengthens or recruits existing arithmetic mechanisms (distinguished via input contrasts, component/path interventions, and related-task roles, with unresolved cases reported separately).
-- **H3 (Exploratory)**: Task-specific LLC patterns differ between causally established recruitment and strengthening on separate runs.
+## Hypotheses
+
+Evaluated per [research-proposal.pdf](research-proposal.pdf):
+- **H2 (Primary):** Refined LLC changes identify when and where causal roles change (tested against reward-based, evenly spaced, and shifted-timeline null baselines).
+- **H1 (Mechanistic Pattern):** RLVR mainly strengthens or recruits existing arithmetic mechanisms (distinguished via input contrasts, component/path interventions, and related-task baseline roles, with unresolved cases reported separately).
+- **H3 (Exploratory):** Task-specific LLC patterns differ between causally established recruitment and strengthening on separate runs.
 
 ## Repository Layout
 
 ```text
-/home/robinalex/Documents/AAAI/
+RLVR-LLC/
 ├── pyproject.toml
 ├── README.md
+├── research-proposal.pdf
+├── LLC-paper.md
 ├── configs/
 │   ├── phase0_pilot.yaml
 │   ├── pretrained_grpo.yaml
@@ -21,7 +25,7 @@ Evaluates three hypotheses per `research-proposal.pdf`:
 │   └── llc_sgld.yaml
 ├── src/aaai_rlvr_llc/
 │   ├── __init__.py
-│   ├── env/          # /mnt/sdb1 path/env guards, VRAM & GPU dtype/sm_86 guards
+│   ├── env/          # storage, VRAM, and GPU precision guards
 │   ├── data/         # deterministic algebraic & unfamiliar-base arithmetic + verifier
 │   ├── pilot/        # Phase 0 toy transformer, SFT+RLVR pilot & preregistration lock
 │   ├── training/     # 135M–500M SFT prep, branched GRPO vs. SFT, checkpoint manager
@@ -29,8 +33,6 @@ Evaluates three hypotheses per `research-proposal.pdf`:
 │   ├── llc/          # localized SGLD (R(theta) w/ EOS & NLL), wrLLC/drLLC/wdrLLC
 │   └── eval/         # change-point detector, H2/H1/H3 tests, baselines, paper tables
 ├── scripts/
-│   ├── env_vars.sh
-│   ├── remote_setup.sh
 │   ├── run_phase0_pilot.py
 │   ├── run_training.py
 │   ├── run_causal.py
@@ -43,63 +45,50 @@ Evaluates three hypotheses per `research-proposal.pdf`:
 └── artifacts/
     ├── preregistration.json
     ├── results/
-    └── failure_cases/
+    ├── failure_cases/
+    └── experiment_logs/
 ```
 
-## Remote Compute, Storage & SSH Rules (`manas@10.68.98.4`)
+## Setup
 
-- Connect explicitly using the dedicated key without touching local SSH configuration:
-  ```bash
-  ssh -i ~/.ssh/manas manas@10.68.98.4
-  ```
-  **Never** modify local `~/.ssh/config`.
-- Root filesystem `/` on `manas` has only **9.1 GB free** (~99% full, untouched). **All** remote code, conda environments/packages, Hugging Face caches, PyTorch caches, pip caches, temp files, checkpoints, logs, and outputs **must** reside exclusively under `/mnt/sdb1/aaai_rlvr_llc/` (`~/storage/aaai_rlvr_llc/`, **671 GB free**):
-  - `/mnt/sdb1/aaai_rlvr_llc/{repo,conda_envs,conda_pkgs,hf_cache,torch_cache,pip_cache,xdg_cache,tmp,checkpoints,logs,outputs}`
-  - Provisioned Conda environment: `/mnt/sdb1/aaai_rlvr_llc/conda_envs/rlvr_llc/bin/python` (Python `3.11.18`, env name `rlvr_llc`) with `torch 2.15.0+cu132`, `transformers 5.23.0`, `transformer-lens 4.4.1`, `devinterp 2.0.1`, `bitsandbytes 0.50.2`, `ruptures 1.1.10`, `datasets 5.2.0`, `accelerate 1.16.0`, and `pytest 9.2.0`.
-
-### GPU Scheduling & Precision Policy
-
-| PCI GPU Index | Model | VRAM | Compute Cap | Status under `torch 2.15.0+cu132` | Recommended Precision |
-|---|---|---|---|---|---|
-| `GPU 1` | NVIDIA RTX 3070 | 8 GB | `sm_86` (8.6) | **Supported** (seen as `cuda:0` with `CUDA_VISIBLE_DEVICES=1`) | `bfloat16` (`auto`) |
-| `GPU 0` | NVIDIA GTX 1080 | 8 GB | `sm_61` (6.1) | **UNSUPPORTED** (explicitly rejected by `guards.py`) | N/A — forbidden |
-| `GPU 2` | NVIDIA GTX 1080 | 8 GB | `sm_61` (6.1) | **UNSUPPORTED** (explicitly rejected by `guards.py`) | N/A — forbidden |
-
-`scripts/env_vars.sh` always exports `CUDA_DEVICE_ORDER=PCI_BUS_ID` and `CUDA_VISIBLE_DEVICES=1` so all GPU workloads target the RTX 3070 (`sm_86`), while `select_torch_dtype`, `recommend_device`, and `assert_supported_gpu` reject `sm_61` devices and support CPU fallback for local unit tests.
-
-CPU/RAM: 24 CPU cores, 31 GB RAM; `~/miniforge3`, `tmux`, `git`.
-
-## Remote Environment Setup
-
-On `manas@10.68.98.4` inside `/mnt/sdb1/aaai_rlvr_llc/repo`:
+Requires Python 3.11+ and a CUDA GPU with $\ge 8\text{ GB}$ VRAM (e.g., Ampere `bf16`-capable GPU) for 135M–500M pretrained model runs (unit tests and Phase 0 smoke configs also run on CPU).
 
 ```bash
-source scripts/env_vars.sh
-bash scripts/remote_setup.sh
+pip install -e .
 ```
 
-Note: When core packages (`torch`, `transformers`, `transformer_lens`, `devinterp`, `ruptures`) are already pre-installed on `manas`, `scripts/remote_setup.sh` runs `pip install --no-cache-dir --no-deps -e .` to preserve pre-installed CUDA wheels (pass `--with-deps` to override). If `trl` is needed for Milestone M3 and not yet present in the environment, install it separately via `pip install --no-cache-dir --no-deps trl`.
+Update the `paths:` section in `configs/*.yaml` to point to your local or shared storage directory for datasets, Hugging Face caches, and model checkpoints.
 
-## CLI Workflows (Phases 0–5)
+## Running the Pipeline (Phases 0–5)
 
 ```bash
-# Unit tests (local CPU or remote)
-pytest tests/unit
+# Unit tests
+PYTHONPATH=src pytest tests/unit -v
 
-# Phase 0: Toy transformer pilot & preregistration lock
-python scripts/run_phase0_pilot.py --config configs/phase0_pilot.yaml
+# Phase 0: Controlled toy transformer pilot & preregistration lock
+PYTHONPATH=src python scripts/run_phase0_pilot.py --config configs/phase0_pilot.yaml
 
-# Phases 1–2: Pretrained calibration, SFT prep & branched GRPO vs. SFT
-python scripts/run_training.py --config configs/pretrained_grpo.yaml
-python scripts/run_training.py --config configs/pretrained_sft.yaml
+# Phases 1–2: Pretrained calibration, shared prepared checkpoint & branched GRPO vs. SFT
+PYTHONPATH=src python scripts/run_training.py --config configs/pretrained_grpo.yaml
+PYTHONPATH=src python scripts/run_training.py --config configs/pretrained_sft.yaml
 
-# Phase 3: Causal circuit analysis (EAP + activation/path patching + controls)
-python scripts/run_causal.py --config configs/causal_patching.yaml
+# Phase 3: Causal circuit analysis (EAP screening + activation/path patching + controls)
+PYTHONPATH=src python scripts/run_causal.py --config configs/causal_patching.yaml
 
-# Phase 4: Refined LLC estimation (R(theta) with EOS & NLL; wrLLC/drLLC/wdrLLC)
-python scripts/run_llc.py --config configs/llc_sgld.yaml
+# Phase 4: Refined LLC estimation (Expected Regret with EOS & NLL; wrLLC/drLLC/wdrLLC)
+PYTHONPATH=src python scripts/run_llc.py --config configs/llc_sgld.yaml
 
 # Phase 5: Alignment evaluation (H2, H1, H3) & deterministic reproduction
-python scripts/run_phase5_eval.py
-python scripts/reproduce_all.py
+PYTHONPATH=src python scripts/run_phase5_eval.py --config configs/phase0_pilot.yaml
+PYTHONPATH=src python scripts/reproduce_all.py --config configs/phase0_pilot.yaml
 ```
+
+## Summary of Results (`Qwen/Qwen2.5-0.5B`, Base-7 3-Digit Addition)
+
+Full tables, provenance, and failure logs are stored in [`artifacts/results/paper_tables.md`](artifacts/results/paper_tables.md), [`artifacts/results/phase5_summary.json`](artifacts/results/phase5_summary.json), and [`artifacts/failure_cases/disagreements_and_failures.json`](artifacts/failure_cases/disagreements_and_failures.json):
+
+- **Training (3 seeds RLVR/GRPO vs. 3 seeds SFT):** Branched from a shared prepared checkpoint (61 saved checkpoints); RLVR base-7 3-digit addition accuracy improved from `48.4%` to `57.8%`.
+- **Causal Circuit Analysis:** 32,940 causal records (`reliability_passed=True`); top 6 EAP candidates: `L0.MLP`, `L15.H2`, `L14.MLP`, `L1.MLP`, `L2.MLP`, `L7.MLP`.
+- **H1 (Mechanisms):** 32 confirmed strengthening instances, 0 confirmed recruitment, 2,488 unresolved (strictly enforcing ablation-only and undetected-baseline caveats).
+- **H2 (Primary Alignment):** Across 1,464 `wdrLLC` records under a compact SGLD budget (`num_chains=2, burnin=8, draws=12`), 97.9% (1,433/1,464) were flagged inconclusive by multi-chain stability/stationarity/$n\beta=0$/$\gamma$-sweep gates; among conclusive NLL signals, precision was `0.667` with recall `0.005` (`F1 = 0.010` vs. shifted-timeline null `F1 = 0.014`, $p = 0.985$), highlighting the variance boundary of short-chain refined LLC on 0.5B models.
+- **H3 (Exploratory):** Decoupled from H2 (`status: insufficient_established_cases`, `strengthening=32, recruitment=0`).
